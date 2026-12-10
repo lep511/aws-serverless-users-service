@@ -1,0 +1,9 @@
+[workspace]
+resolver = "3"
+members = ["src/users", "src/authorizer", "src/cli"]
+
+[workspace.package]
+edition = "2024"
+
+[build]
+jobs = 2

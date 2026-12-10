@@ -1,0 +1,12 @@
+# Cargo build output
+/target
+
+# Lambda packages assembled by Terraform
+/build
+
+# Terraform working files and state (the lock file is committed)
+infrastructure/.terraform/
+*.tfstate
+*.tfstate.*
+infrastructure/tfplan
+crash.log
