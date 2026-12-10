@@ -164,7 +164,11 @@ pub fn users_table(users: &[User], painter: Painter) -> String {
         .iter()
         .enumerate()
         .map(|(i, title)| {
-            let text = if i == last { (*title).to_owned() } else { pad(title, widths[i]) };
+            let text = if i == last {
+                (*title).to_owned()
+            } else {
+                pad(title, widths[i])
+            };
             painter.paint(text, Style::new().bold().underline())
         })
         .collect();
@@ -175,7 +179,11 @@ pub fn users_table(users: &[User], painter: Painter) -> String {
             .iter()
             .enumerate()
             .map(|(i, cell)| {
-                let text = if i == last { cell.to_string() } else { pad(cell, widths[i]) };
+                let text = if i == last {
+                    cell.to_string()
+                } else {
+                    pad(cell, widths[i])
+                };
                 painter.paint(text, styles[i])
             })
             .collect();
@@ -255,7 +263,11 @@ pub fn prompt_required(painter: Painter, label: &str, default: Option<&str>) -> 
 pub fn confirm(painter: Painter, question: &str, default: bool) -> Result<bool> {
     let choices = if default { "Y/n" } else { "y/N" };
     loop {
-        let answer = prompt(painter, &format!("{question} {}", painter.dim(choices)), None)?;
+        let answer = prompt(
+            painter,
+            &format!("{question} {}", painter.dim(choices)),
+            None,
+        )?;
         match answer.to_ascii_lowercase().as_str() {
             "" => return Ok(default),
             "y" | "yes" => return Ok(true),

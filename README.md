@@ -32,6 +32,8 @@ src/users/            users Lambda: routing, validation, DynamoDB access
   tests/              handler tests with a mocked DynamoDB client
 src/authorizer/       token authorizer Lambda: verifies Cognito access tokens
   tests/              tests that sign tokens with local test keys (tests/fixtures/)
+src/cli/              users-cli: interactive client (Cognito sign-in, CRUD, shell)
+  tests/              tests against a local mock API and a mocked Cognito client
 infrastructure/       Terraform, one file per component
 build/                Lambda zip packages Terraform creates (not committed)
 ```
@@ -175,6 +177,30 @@ Behavior to know about:
 - Every response, including errors, has `Access-Control-Allow-Origin: *`, and `OPTIONS` preflight
   requests need no token, so a browser front end can call the API.
 - API Gateway caches a successful token check for 5 minutes.
+
+## Command-line client
+
+`users-cli` (in `src/cli/`) wraps the sign-in and the API calls above. It saves the Cognito tokens
+in a private file (mode `0600`) and refreshes the access token before it expires. Run it from the
+project root:
+
+```bash
+cargo install --locked --path src/cli          # or: cargo run -p users-cli -- <command>
+users-cli config init --from-terraform         # reads api_url and the Cognito IDs (changes nothing)
+users-cli login --username you@example.com     # prompts for the password
+users-cli create --name 'Ada Lovelace' --email ada@example.com
+users-cli list --filter ada
+users-cli list -o json | jq '.[].email'
+users-cli update <userid> --name 'Ada King'
+users-cli delete <userid>                      # asks first; --yes skips the question
+users-cli status                               # configuration, API reachability, session
+users-cli logout                               # revokes the refresh token and deletes the file
+```
+
+Run `users-cli` with no command in a terminal to open an interactive shell, with history and tab
+completion. `users-cli config path` shows where the configuration, session, and history files are,
+and `users-cli completions bash` prints a completion script. In scripts, pass
+`--password-stdin` to `login` and `--yes` to `delete`.
 
 ## Troubleshooting
 

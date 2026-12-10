@@ -53,8 +53,14 @@ pub enum ApiError {
     BadRequest(String),
     NotFound(String),
     Conflict(String),
-    Server { status: u16, message: String },
-    Unexpected { status: u16, message: String },
+    Server {
+        status: u16,
+        message: String,
+    },
+    Unexpected {
+        status: u16,
+        message: String,
+    },
     Transport(reqwest::Error),
     InvalidResponse(String),
 }
@@ -96,9 +102,9 @@ impl ApiError {
             Self::Unauthorized => {
                 Some("run `login` to sign in again (the API accepts access tokens only)")
             }
-            Self::RouteNotFound => Some(
-                "check api.url; right after a deployment, wait 30 seconds and retry",
-            ),
+            Self::RouteNotFound => {
+                Some("check api.url; right after a deployment, wait 30 seconds and retry")
+            }
             Self::Transport(_) => Some("check api.url and your network connection"),
             _ => None,
         };
@@ -155,9 +161,7 @@ impl UsersApi {
     }
 
     pub async fn list(&self, token: &str) -> Result<Vec<User>, ApiError> {
-        let response = self
-            .send(self.request(Method::GET, None, token))
-            .await?;
+        let response = self.send(self.request(Method::GET, None, token)).await?;
         json(response).await
     }
 

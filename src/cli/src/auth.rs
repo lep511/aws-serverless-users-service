@@ -29,7 +29,9 @@ pub struct Tokens {
 pub enum SignIn {
     Complete(Tokens),
     /// The user still has the temporary password an administrator set; Cognito wants a new one.
-    NewPasswordRequired { session: String },
+    NewPasswordRequired {
+        session: String,
+    },
     /// A challenge this CLI doesn't handle (for example MFA).
     UnsupportedChallenge(String),
 }
@@ -101,12 +103,14 @@ impl Authenticator {
         let shared = aws_config::defaults(BehaviorVersion::latest()).load().await;
         let mut builder = aws_sdk_cognitoidentityprovider::config::Builder::from(&shared);
         if shared.region().is_none() {
-            let region = user_pool_id.and_then(region_from_user_pool_id).ok_or_else(|| {
-                hinted(
-                    "no AWS region is configured",
-                    "set AWS_REGION, or set cognito.user_pool_id in the config file",
-                )
-            })?;
+            let region = user_pool_id
+                .and_then(region_from_user_pool_id)
+                .ok_or_else(|| {
+                    hinted(
+                        "no AWS region is configured",
+                        "set AWS_REGION, or set cognito.user_pool_id in the config file",
+                    )
+                })?;
             builder = builder.region(Region::new(region.to_owned()));
         }
         Ok(Self::new(Client::from_conf(builder.build()), client_id))

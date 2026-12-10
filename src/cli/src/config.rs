@@ -39,7 +39,10 @@ pub const DEFAULT_TIMEOUT_SECS: u64 = 30;
 
 /// Every key `config set` accepts, with a short description.
 pub const KEYS: &[(&str, &str)] = &[
-    ("api.url", "base URL of the API stage (the `api_url` Terraform output)"),
+    (
+        "api.url",
+        "base URL of the API stage (the `api_url` Terraform output)",
+    ),
     ("api.timeout_secs", "HTTP timeout for API calls, in seconds"),
     (
         "cognito.client_id",

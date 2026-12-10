@@ -237,9 +237,9 @@ dependencies = [
 
 [[package]]
 name = "aws-sdk-cognitoidentityprovider"
-version = "1.154.0"
+version = "1.155.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "60686cb782f050eef8ed08fc2c58030ef8a4889013e1dca76ac73eaec2ed7fca"
+checksum = "f7e55ab73b423b8e26be38bd618927b1cc49371599fda3b434c8b5f9c939e906"
 dependencies = [
  "arc-swap",
  "aws-credential-types",
@@ -3136,6 +3136,7 @@ dependencies = [
  "tempfile",
  "tokio",
  "toml",
+ "unicode-width",
  "wiremock",
 ]
 

@@ -8,7 +8,7 @@ description = "Interactive command-line client for the Users Service API"
 [dependencies]
 anyhow = "1.0.105"
 aws-config = "1.14.0"
-aws-sdk-cognitoidentityprovider = "1.154.0"
+aws-sdk-cognitoidentityprovider = "1.155.0"
 clap = { version = "4.6.10", features = ["derive", "env", "wrap_help"] }
 clap_complete = "4.6.12"
 owo-colors = { version = "4.4.2", features = ["supports-colors"] }
@@ -20,9 +20,10 @@ serde_json = "1.0.157"
 shlex = "2.0.1"
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
 toml = "1.2.3"
+unicode-width = "0.2.3"
 
 [dev-dependencies]
-aws-sdk-cognitoidentityprovider = { version = "1.154.0", features = ["test-util"] }
+aws-sdk-cognitoidentityprovider = { version = "1.155.0", features = ["test-util"] }
 aws-smithy-mocks = "0.3.0"
 tempfile = "3.27.0"
 wiremock = "0.6.5"
